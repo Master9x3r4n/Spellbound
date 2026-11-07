@@ -5,11 +5,11 @@ using UnityEngine.InputSystem;
 public class PlayerController : MonoBehaviour
 {
     [Header("References")]
-    [SerializeField] private Transform cameraTransform; // Child camera at eye height
+    [SerializeField] private Transform cameraTransform; 
 
     [Header("Movement")]
     [SerializeField] private float speed = 5f;
-    [SerializeField] private float smoothTime = 0.05f;   // Horizontal acceleration smoothing
+    [SerializeField] private float smoothTime = 0.05f;   
 
     [Header("Look")]
     [SerializeField] private float lookSensitivity = 0.1f;
@@ -19,7 +19,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float gravity = -9.81f;
     [SerializeField] private float gravityMultiplier = 3.0f;
     [SerializeField] private float jumpPower = 5f;
-    [SerializeField] private float groundStickForce = -2f; // Keeps you glued to stairs/slopes
+    [SerializeField] private float groundStickForce = -2f; 
 
     private CharacterController _characterController;
 
@@ -60,7 +60,6 @@ public class PlayerController : MonoBehaviour
 
     private void ApplyLook()
     {
-        // Mouse delta is already per-frame, so no Time.deltaTime here
         var look = _lookInput * lookSensitivity;
 
         // Yaw turns the body, pitch tilts only the camera
@@ -94,13 +93,12 @@ public class PlayerController : MonoBehaviour
             ref _horizontalSmoothVelocity,
             smoothTime);
 
-        // Horizontal and vertical are kept separate and combined only here
+        // combined h + v velocity
         var velocity = _horizontalVelocity + Vector3.up * _verticalVelocity;
         _characterController.Move(velocity * Time.deltaTime);
     }
 
-    // --- Input callbacks (hook these up in PlayerInput, same as before) ---
-
+    // Input callbacks
     public void Move(InputAction.CallbackContext context)
     {
         _moveInput = context.ReadValue<Vector2>();
@@ -115,8 +113,7 @@ public class PlayerController : MonoBehaviour
     {
         if (!context.started) return;
         if (!_characterController.isGrounded) return;
-
-        // Set, don't add: otherwise the ground stick force eats part of the jump
+        
         _verticalVelocity = jumpPower;
     }
 }
