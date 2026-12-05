@@ -41,12 +41,23 @@ public class PlayerController : MonoBehaviour
 
     private void OnEnable()
     {
+        PlayerInputHandler.OnMoveInput += Move;
+        PlayerInputHandler.OnLookInput += Look;
+        PlayerInputHandler.OnJumpInput += Jump;
+
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
     }
 
     private void OnDisable()
     {
+        PlayerInputHandler.OnMoveInput -= Move;
+        PlayerInputHandler.OnLookInput -= Look;
+        PlayerInputHandler.OnJumpInput -= Jump;
+
+        _moveInput = Vector2.zero;
+        _lookInput = Vector2.zero;
+
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
     }
@@ -96,24 +107,23 @@ public class PlayerController : MonoBehaviour
         // combined h + v velocity
         var velocity = _horizontalVelocity + Vector3.up * _verticalVelocity;
         _characterController.Move(velocity * Time.deltaTime);
+        Debug.Log($"Wish: {wishDir} | Vel: {velocity} | Pos: {transform.position}");
     }
 
-    // Input callbacks
-    public void Move(InputAction.CallbackContext context)
+    // Input listeners
+    private void Move(Vector2 input)
     {
-        _moveInput = context.ReadValue<Vector2>();
+        _moveInput = input;
     }
 
-    public void Look(InputAction.CallbackContext context)
+    private void Look(Vector2 input)
     {
-        _lookInput = context.ReadValue<Vector2>();
+        _lookInput = input;
     }
 
-    public void Jump(InputAction.CallbackContext context)
+    private void Jump()
     {
-        if (!context.started) return;
-        if (!_characterController.isGrounded) return;
-        
-        _verticalVelocity = jumpPower;
+        if (_characterController.isGrounded)
+            _verticalVelocity = jumpPower;
     }
 }
