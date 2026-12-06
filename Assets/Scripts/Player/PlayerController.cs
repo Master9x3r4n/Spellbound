@@ -107,7 +107,7 @@ public class PlayerController : MonoBehaviour
         // combined h + v velocity
         var velocity = _horizontalVelocity + Vector3.up * _verticalVelocity;
         _characterController.Move(velocity * Time.deltaTime);
-        Debug.Log($"Wish: {wishDir} | Vel: {velocity} | Pos: {transform.position}");
+        // Debug.Log($"Wish: {wishDir} | Vel: {velocity} | Pos: {transform.position}");
     }
 
     // Input listeners

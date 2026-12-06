@@ -2,6 +2,14 @@
 using System;
 using System.Linq;
 using System.Collections.Generic;
+using UnityEngine;
+
+/**
+ * Writing comment here cause i forgor how this was calculated.
+ * Inspired by HSR style computatation.
+ * Total Damage = base damage * bonus multiplier
+ * Bonus Multiplier = 1 + sum of all weakness-type bonuses
+ */
 
 public class Damage
 {
@@ -12,7 +20,7 @@ public class Damage
             .ToDictionary(e => e, e => 0.0f);
     
     private float BonusMult => 1 + _bonusDmg.Values.Sum();
-    public float ComputedTotal => _baseDmg * BonusMult;
+    public int ComputedTotal => Mathf.RoundToInt(_baseDmg * BonusMult);
 
     public Damage(int baseDmg)
     {
@@ -24,6 +32,9 @@ public class Damage
         _bonusDmg[type] += dmg;
         return dmg;
     }
-    
-    
+
+    public bool CheckType(WeaknessType type)
+    {
+        return _bonusDmg[type] > 0;
+    }
 }

@@ -1,31 +1,51 @@
-﻿using UnityEngine;
+﻿using System;
+using System.Collections.Generic;
+using UnityEngine;
+using Random = UnityEngine.Random;
 
 [CreateAssetMenu(fileName = "EntityStats", menuName = "Entity/EntityStats")]
 public class EntityStatsSO : ScriptableObject
 {
-    [SerializeField] private int maxHealth;
-    [SerializeField] private int maxToughness;
-    [SerializeField] private int health;    
-    [SerializeField] private int toughness;
-
+    [SerializeField] private int maxHealth = 10;
+    [SerializeField] private int maxToughness = 10;
+    [SerializeField] private List<WeaknessType> weaknesses = new List<WeaknessType>();
+    [SerializeField] public bool randomizeWeakness = false;
+    
     public int MaxHealth { get => maxHealth; private set => maxHealth = value; }
     public int MaxToughness { get => maxToughness; private set => maxToughness = value; }
-    public int Health { get => health; set => health = value; }
-    public int Toughness { get => toughness; set => toughness = value; }
-
-    public void ResetStats()
-    {
-        ResetToughness();
-        ResetHealth();
-    }
     
-    public void ResetHealth()
+    public List<WeaknessType> GetWeaknesses()
     {
-        health = maxHealth;
+        if (randomizeWeakness)
+        {
+            return RandomizeWeaknesses();
+        }
+        return new List<WeaknessType>(weaknesses);
     }
 
-    public void ResetToughness()
+    public List<WeaknessType> RandomizeWeaknesses()
     {
-        toughness = maxToughness;
+        WeaknessType[] allTypes = (WeaknessType[])Enum.GetValues(typeof(WeaknessType));
+        List<WeaknessType> pool = new List<WeaknessType>(allTypes);
+        int count = Random.Range(0, pool.Count + 1);
+        List<WeaknessType> result = new List<WeaknessType>(count);
+        for (int i = 0; i < count; i++)
+        {
+            int randomIndex = Random.Range(i, pool.Count);
+            result.Add(pool[randomIndex]);
+            pool[randomIndex] = pool[i];
+        }
+
+        return result;
+    }
+
+    public string ListWeaknesses()
+    {
+        string list =  "";
+        foreach (WeaknessType weakness in weaknesses)
+        {
+            list += weakness.ToString() + ", ";
+        }
+        return list;
     }
 }

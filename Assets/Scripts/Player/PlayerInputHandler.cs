@@ -8,6 +8,7 @@ public class PlayerInputHandler : MonoBehaviour
     public static event Action<Vector2> OnLookInput;
     public static event Action OnJumpInput;
     public static event Action OnTogglePlayerMenu;
+    public static event Action OnAttackPressInput;
 
     public void MoveInput(InputAction.CallbackContext context)
     {
@@ -27,5 +28,10 @@ public class PlayerInputHandler : MonoBehaviour
     public void TogglePlayerMenu(InputAction.CallbackContext context)
     {
         if (context.performed) OnTogglePlayerMenu?.Invoke();
+    }
+
+    public void AttackPressInput(InputAction.CallbackContext context)
+    {
+        if (context.performed) OnAttackPressInput?.Invoke();
     }
 }
