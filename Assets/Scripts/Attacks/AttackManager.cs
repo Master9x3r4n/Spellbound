@@ -35,6 +35,7 @@ public class AttackManager : MonoBehaviour
     public void EquipSpell(AttackSpell newSpell)
     {
         currentSpell = newSpell;
+        Debug.Log($"Currently Equipped: {currentSpell.name}");
     }
 
     private void TryAttack()
@@ -59,6 +60,5 @@ public class AttackManager : MonoBehaviour
     {
         _isPrimarySelected = !_isPrimarySelected;
         EquipSpell((_isPrimarySelected) ? primarySpell : secondarySpell);
-        Debug.Log($"Currently Equipped: {currentSpell.name}");
     }
 }
