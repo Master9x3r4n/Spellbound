@@ -22082,7 +22082,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 730495825}
-  - component: {fileID: 730495826}
+  - component: {fileID: 730495827}
   m_Layer: 3
   m_Name: PlayerAttackManager
   m_TagString: Untagged
@@ -22098,14 +22098,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 730495824}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: -0, y: -0.72314364, z: -0, w: 0.69069767}
+  m_LocalPosition: {x: 2.29735, y: 1, z: -1.2631302}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1192730038}
+  m_Father: {fileID: 2081678733}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &730495826
+--- !u!114 &730495827
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -22114,17 +22114,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 730495824}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c31ea232267b3cc43918f105d7ca7290, type: 3}
+  m_Script: {fileID: 11500000, guid: 86f6fa9e60886b2438b541e079adeb98, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  projectilePrefab: {fileID: 810875154112416182, guid: 9e52bd12312f16f42b456c930448f0d8, type: 3}
-  projectilePosition: {fileID: 709700693}
+  primarySpell: {fileID: 11400000, guid: 3dae0ee0d8ddfe048bbdee6771caa2c0, type: 2}
+  secondarySpell: {fileID: 11400000, guid: 035c77e75e576fd46900c4e5d61df107, type: 2}
+  muzzlePoint: {fileID: 709700693}
   playerCamera: {fileID: 330585545}
-  aimLayerMask:
-    serializedVersion: 2
-    m_Bits: 119
-  maxAimDistance: 100
-  minAimDistance: 2
 --- !u!43 &732887148
 Mesh:
   m_ObjectHideFlags: 0
@@ -36505,7 +36501,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 330585546}
-  - {fileID: 730495825}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: -92.629, z: 0}
 --- !u!114 &1192730039
@@ -45405,6 +45400,22 @@ MonoBehaviour:
         m_CallState: 2
     m_ActionId: 984b8acf-c279-470d-933f-2ad359d8185a
     m_ActionName: 'Gameplay/Attack[/Mouse/leftButton]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2101392192}
+        m_TargetAssemblyTypeName: PlayerInputHandler, Assembly-CSharp
+        m_MethodName: SwapAttackInput
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 662b0316-f9f7-4ed3-995f-d54ef985b3e7
+    m_ActionName: 'Gameplay/Swap Attack[/Keyboard/f]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: Gameplay
@@ -45422,8 +45433,7 @@ Transform:
   m_LocalPosition: {x: -20.3519, y: -0, z: 18.09497}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 2101392191}
+  m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1538413741
@@ -61383,6 +61393,39 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!1 &2081678732
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2081678733}
+  m_Layer: 0
+  m_Name: PlayerManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2081678733
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2081678732}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -21.29735, y: 0, z: -11.04687}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 730495825}
+  - {fileID: 2101392191}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2101392190
 GameObject:
   m_ObjectHideFlags: 0
@@ -61409,11 +61452,11 @@ Transform:
   m_GameObject: {fileID: 2101392190}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 609.9974, y: 359.31628, z: -13.573301}
+  m_LocalPosition: {x: 610.9428, y: 359.31628, z: 15.56854}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1523311105}
+  m_Father: {fileID: 2081678733}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2101392192
 MonoBehaviour:
@@ -63814,6 +63857,7 @@ SceneRoots:
   m_Roots:
   - {fileID: 410087041}
   - {fileID: 832575519}
-  - {fileID: 1192730038}
+  - {fileID: 2081678733}
   - {fileID: 1523311105}
+  - {fileID: 1192730038}
   - {fileID: 332283997}

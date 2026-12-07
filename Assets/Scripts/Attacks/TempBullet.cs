@@ -5,7 +5,7 @@ using UnityEngine;
 public class TempBullet : MonoBehaviour
 {
     [SerializeField] private float speed = 20f;
-    [SerializeField] private int damage = 2;
+    private Damage _damage;
     private float _lifecycle = 1.5f;
 
     private void Start()
@@ -22,15 +22,20 @@ public class TempBullet : MonoBehaviour
         if (collision.gameObject.CompareTag("Entity"))
         {
             Entity e = collision.gameObject.GetComponentInParent<Entity>();
-            e.TakeDamage(InitializeDamage());
+            e.TakeDamage(_damage);
         }
         Destroy(gameObject);
     }
 
-    private Damage InitializeDamage()
+    public void Initialize(int dmg, WeaknessType dmgType)
     {
-        Damage dmg = new Damage(damage);
-        dmg.AddBonusDmg(WeaknessType.Air, 5);
+        _damage = InitializeDamage(dmg, dmgType);
+    }
+
+    private Damage InitializeDamage(int value, WeaknessType dmgType)
+    {
+        Damage dmg = new Damage(value);
+        dmg.AddBonusDmg(dmgType, 5);
         return dmg;
     }
 }
