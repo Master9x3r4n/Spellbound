@@ -1,5 +1,7 @@
 using System;
+using Unity.VectorGraphics;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class UISceneManager : BaseSceneManager
 {
@@ -7,6 +9,7 @@ public class UISceneManager : BaseSceneManager
 
     [SerializeField] private int playerMenuId;
     [SerializeField] private int pauseMenuId;
+    [SerializeField] private bool displayPlayerMenu = false;
     private bool _playerMenuOn = false;
     private bool _pauseMenuOn = false;
 
@@ -16,6 +19,8 @@ public class UISceneManager : BaseSceneManager
     {
         ResetPanels();
         UpdateControlState();
+        
+        if (displayPlayerMenu && SceneManager.sceneCount <= 2) TogglePlayerMenu();
     }
 
     private void ResetPanels()
