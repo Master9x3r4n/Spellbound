@@ -1,36 +1,36 @@
 ﻿using UnityEngine;
 
-public class PlayerStatsSO: EntityStatsSO
+[CreateAssetMenu(fileName = "PlayerStatsSO", menuName = "Player Data/Stats")]
+public class PlayerStatsSO: ScriptableObject
 {
     [Header("Base Stats")]
-    [SerializeField] private int baseHealth;
-    [SerializeField] private int baseDefense;
-    [SerializeField] private int baseMana;
+    [SerializeField] public int baseHealth;
+    [SerializeField] public int baseDefense;
+    [SerializeField] public int baseMana;
     
-    [Header("Max Stats")]
-    [SerializeField] private int maxHealth;
-    [SerializeField] private int maxDefense;
-    [SerializeField] private int maxMana;
+    public int maxHealth { private set; get; }
+    public int maxDefense { private set; get; }
+    public int maxMana { private set; get; }
 
-    private int _health;
-    private int _defense;
-    private int _mana;
+    public int health { private set; get; }
+    public int defense { private set; get; }
+    public int mana { private set; get; }
     
     public void ResetHealth()
     {
         maxHealth = baseHealth;
-        _health = maxHealth;
+        health = maxHealth;
     }
 
     public void ResetDefense()
     {
         maxDefense = baseDefense;
-        _defense = maxDefense;
+        defense = maxDefense;
     }
 
     public void ResetMana()
     {
         maxMana = baseMana;
-        _mana = maxMana;
+        mana = maxMana;
     }
 }

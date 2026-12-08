@@ -15,6 +15,7 @@ MonoBehaviour:
   itemName: Water Cast
   description: 
   itemType: 3
+  itemIcon: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
   element: 2
   baseDamage: 20
   cooldown: 0.5

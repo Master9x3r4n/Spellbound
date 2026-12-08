@@ -10,5 +10,5 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 738d2544447d4478a8cd0b6181e64229, type: 3}
-  m_Name: PlayerCollectITem
+  m_Name: PlayerCollectItem
   m_EditorClassIdentifier: Assembly-CSharp::ItemGameEvent

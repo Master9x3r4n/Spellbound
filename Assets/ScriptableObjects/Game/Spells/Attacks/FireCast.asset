@@ -15,6 +15,7 @@ MonoBehaviour:
   itemName: Fire Cast
   description: 
   itemType: 3
+  itemIcon: {fileID: 10901, guid: 0000000000000000f000000000000000, type: 0}
   element: 1
   baseDamage: 10
   cooldown: 0.5

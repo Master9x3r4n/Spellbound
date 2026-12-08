@@ -22702,8 +22702,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 86f6fa9e60886b2438b541e079adeb98, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  primarySpell: {fileID: 11400000, guid: 3dae0ee0d8ddfe048bbdee6771caa2c0, type: 2}
-  secondarySpell: {fileID: 11400000, guid: cf182c7c6b61c5d41bfe5eca1bc3c30c, type: 2}
+  equippedSpells: {fileID: 11400000, guid: f84249f598acf5b40b4d84b12deffe95, type: 2}
   muzzlePoint: {fileID: 709700693}
   playerCamera: {fileID: 330585545}
 --- !u!114 &730495828

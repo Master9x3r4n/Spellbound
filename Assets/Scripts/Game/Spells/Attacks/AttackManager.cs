@@ -2,48 +2,67 @@ using UnityEngine;
 
 public class AttackManager : MonoBehaviour
 {
-    [Header("Equipped Spells")]
-    [SerializeField] private AttackSpell primarySpell;
-    [SerializeField] private AttackSpell secondarySpell;
+    [Header("Spells Equipped")]
+    [SerializeField] private SpellsDataSO equippedSpells;
 
     [Header("Scene References")]
     [SerializeField] private Transform muzzlePoint;
     [SerializeField] private Camera playerCamera;
 
     private float _nextAttackTime;
-    private AttackSpell currentSpell;
     private bool _isPrimarySelected = true;
+
+    private AttackSpell CurrentSpell => equippedSpells == null
+        ? null
+        : (_isPrimarySelected ? equippedSpells.primarySpell : equippedSpells.secondarySpell);
 
     private void Start()
     {
         _isPrimarySelected = true;
-        EquipSpell(primarySpell);
+        LogCurrentSpell();
     }
 
     private void OnEnable()
     {
         PlayerInputHandler.OnAttackPressInput += TryAttack;
         PlayerInputHandler.OnSwapAttackInput += SwapAttack;
+        equippedSpells.OnSpellsChanged += LogCurrentSpell;
+
+        LogCurrentSpell();
     }
 
     private void OnDisable()
     {
         PlayerInputHandler.OnAttackPressInput -= TryAttack;
         PlayerInputHandler.OnSwapAttackInput -= SwapAttack;
+        equippedSpells.OnSpellsChanged -= LogCurrentSpell;
     }
 
     public void EquipSpell(AttackSpell newSpell)
     {
-        currentSpell = newSpell;
-        Debug.Log($"Currently Equipped: {currentSpell.name}");
+        if (equippedSpells == null) return;
+
+        if (_isPrimarySelected)
+            equippedSpells.primarySpell = newSpell;
+        else
+            equippedSpells.secondarySpell = newSpell;
+
+        equippedSpells.NotifySpellsChanged();
+    }
+
+    private void LogCurrentSpell()
+    {
+        AttackSpell active = CurrentSpell;
+        Debug.Log($"Currently Equipped ({(_isPrimarySelected ? "Primary" : "Secondary")}): {(active != null ? active.name : "None")}");
     }
 
     private void TryAttack()
     {
-        if (currentSpell == null || Time.time < _nextAttackTime) return;
-        // TODO: Check & deduct currentSpell.manaCost from your player mana component here
+        AttackSpell spell = CurrentSpell;
+        if (spell == null || Time.time < _nextAttackTime) return;
+        // TODO: Check & deduct spell.manaCost from your player mana component here
 
-        _nextAttackTime = Time.time + currentSpell.cooldown;
+        _nextAttackTime = Time.time + spell.cooldown;
 
         AttackContext context = new AttackContext
         {
@@ -53,12 +72,12 @@ public class AttackManager : MonoBehaviour
             coroutineRunner = this
         };
 
-        currentSpell.Cast(context);
+        spell.Cast(context);
     }
 
     private void SwapAttack()
     {
         _isPrimarySelected = !_isPrimarySelected;
-        EquipSpell((_isPrimarySelected) ? primarySpell : secondarySpell);
+        LogCurrentSpell();
     }
 }

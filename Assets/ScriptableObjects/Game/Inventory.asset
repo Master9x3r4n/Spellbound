@@ -12,4 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8362caf6f05e25747b3d81e1e9507538, type: 3}
   m_Name: Inventory
   m_EditorClassIdentifier: Assembly-CSharp::InventoryDataSO
-  items: []
+  items:
+  - {fileID: 11400000, guid: 035c77e75e576fd46900c4e5d61df107, type: 2}
+  - {fileID: 11400000, guid: 3dae0ee0d8ddfe048bbdee6771caa2c0, type: 2}
+  - {fileID: 11400000, guid: a1b3d6e2d71dd1643ba64bfcff99f6d9, type: 2}
