@@ -18,6 +18,7 @@ public class PlayerStatsSO : ScriptableObject
     public int mana { get; private set; }
 
     public event Action OnStatsChanged;
+    public GameEvent PlayerHasDied;
 
     public void ResetAll()
     {
@@ -63,6 +64,7 @@ public class PlayerStatsSO : ScriptableObject
         if (health <= 0)
         {
             Debug.Log("[PlayerStats] Player has died!");
+            PlayerHasDied.Raise();
         }
     }
 

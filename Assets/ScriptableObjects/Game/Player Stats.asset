@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 40570c3c3d024aa2aefcf527da0870a0, type: 3}
   m_Name: Player Stats
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStatsSO
-  baseHealth: 100
+  baseHealth: 10
   baseDefense: 10
   baseMana: 100
+  PlayerHasDied: {fileID: 11400000, guid: cb706e9c5a1360343ac10d0f2c8e4939, type: 2}

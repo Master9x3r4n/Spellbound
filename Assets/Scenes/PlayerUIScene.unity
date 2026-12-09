@@ -5337,7 +5337,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1794425949
 RectTransform:
   m_ObjectHideFlags: 0
@@ -5441,13 +5441,13 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1190271558741624477}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: 
+      - m_Target: {fileID: 3218993697202890646}
+        m_TargetAssemblyTypeName: PauseScreenManager, Assembly-CSharp
+        m_MethodName: OnReturnToMenu
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -7365,6 +7365,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2358393459917355953}
   - component: {fileID: 6379079142222007926}
+  - component: {fileID: 6379079142222007927}
   m_Layer: 5
   m_Name: SceneManager
   m_TagString: Untagged
@@ -9538,10 +9539,40 @@ MonoBehaviour:
   - {fileID: 5191614178919969249}
   - {fileID: 6272530759341594100}
   - {fileID: 1233476810}
+  - {fileID: 1794425948}
   playerMenuId: 0
   pauseMenuId: 1
   playerHUDId: 2
+  deathScreenId: 3
   displayPlayerMenu: 0
+--- !u!114 &6379079142222007927
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1190271558741624477}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 654efb9f67a3dfe43baf21affdb2ba67, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameEventListener
+  Event: {fileID: 11400000, guid: cb706e9c5a1360343ac10d0f2c8e4939, type: 2}
+  Response:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 6379079142222007926}
+        m_TargetAssemblyTypeName: UISceneManager, Assembly-CSharp
+        m_MethodName: LoadDeathScreen
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!224 &6682382835294381823
 RectTransform:
   m_ObjectHideFlags: 0

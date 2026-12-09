@@ -10,14 +10,16 @@ public class UISceneManager : BaseSceneManager
     [SerializeField] private int playerMenuId;
     [SerializeField] private int pauseMenuId;
     [SerializeField] private int playerHUDId;
+    [SerializeField] private int deathScreenId; 
 
     [Header("Debug")]
     [SerializeField] private bool displayPlayerMenu = false;
 
     private bool _playerMenuOn = false;
     private bool _pauseMenuOn = false;
+    private bool _deathScreenOn = false; 
 
-    public bool IsAnyMenuOpen => _playerMenuOn || _pauseMenuOn;
+    public bool IsAnyMenuOpen => _playerMenuOn || _pauseMenuOn || _deathScreenOn;
 
     private void Start()
     {
@@ -38,6 +40,7 @@ public class UISceneManager : BaseSceneManager
 
         _playerMenuOn = false;
         _pauseMenuOn = false;
+        _deathScreenOn = false;
     }
 
     private void OnEnable()
@@ -55,9 +58,36 @@ public class UISceneManager : BaseSceneManager
         OnMenuStateChanged?.Invoke(false);
     }
 
+    public void LoadDeathScreen()
+    {
+        if (_deathScreenOn) return;
+        
+        if (_playerMenuOn && playerMenuId >= 0 && playerMenuId < panels.Length)
+        {
+            panels[playerMenuId].SetActive(false);
+            _playerMenuOn = false;
+        }
+
+        if (_pauseMenuOn && pauseMenuId >= 0 && pauseMenuId < panels.Length)
+        {
+            panels[pauseMenuId].SetActive(false);
+            _pauseMenuOn = false;
+        }
+
+        _deathScreenOn = true;
+
+        if (deathScreenId >= 0 && deathScreenId < panels.Length && panels[deathScreenId] != null)
+        {
+            panels[deathScreenId].SetActive(true);
+        }
+
+        UpdateControlState();
+        Debug.Log("Death Event received!");
+    }
+
     private void TogglePlayerMenu()
     {
-        if (_pauseMenuOn) return;
+        if (_pauseMenuOn || _deathScreenOn) return;
 
         _playerMenuOn = !_playerMenuOn;
         if (playerMenuId >= 0 && playerMenuId < panels.Length && panels[playerMenuId] != null)
@@ -70,6 +100,8 @@ public class UISceneManager : BaseSceneManager
 
     private void TogglePauseMenu()
     {
+        if (_deathScreenOn) return;
+
         if (_playerMenuOn)
         {
             _playerMenuOn = false;
@@ -106,14 +138,13 @@ public class UISceneManager : BaseSceneManager
 
     private void UpdateControlState()
     {
-        // Pause game time on pause menu
-        Time.timeScale = _pauseMenuOn ? 0f : 1f; 
+        Time.timeScale = (_pauseMenuOn || _deathScreenOn) ? 0f : 1f; 
         
-        if (panels[playerHUDId] != null)
+        if (playerHUDId >= 0 && playerHUDId < panels.Length && panels[playerHUDId] != null)
         {
             panels[playerHUDId].SetActive(!IsAnyMenuOpen);
         }
-
+        
         OnMenuStateChanged?.Invoke(IsAnyMenuOpen);
     }
 }
