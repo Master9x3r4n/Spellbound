@@ -80,4 +80,11 @@ public class AttackManager : MonoBehaviour
         _isPrimarySelected = !_isPrimarySelected;
         LogCurrentSpell();
     }
+    
+    private void OnDrawGizmosSelected()
+    {
+        // Draw Unleash / Wave test sphere around the player
+        Gizmos.color = new Color(1f, 0.5f, 0f, 0.35f);
+        Gizmos.DrawWireSphere(transform.position, 10f); // replace with your radius to preview
+    }
 }
