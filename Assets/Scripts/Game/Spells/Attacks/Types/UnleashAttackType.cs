@@ -5,11 +5,11 @@ using UnityEngine;
 public class UnleashAttackType : TickMaskAttackType
 {
     [Header("Unleash Settings")]
-    [SerializeField] private float radius = 6f;
+    [SerializeField] private float radius = 10f;
 
     protected override void PerformTick(AttackSpell spell, AttackContext context, int damagePerTick, HashSet<Entity> cacheHits)
     {
-        Vector3 origin = context.caster.position;
+        Vector3 origin = context.muzzle != null ? context.muzzle.position : context.caster.position;
         Collider[] colliders = Physics.OverlapSphere(origin, radius, targetLayerMask, QueryTriggerInteraction.Ignore);
 
         foreach (Collider collider in colliders)
@@ -18,9 +18,9 @@ public class UnleashAttackType : TickMaskAttackType
         }
     }
 
-    protected override GameObject SpawnVfx(AttackContext context)
+    protected override GameObject SpawnVfx(AttackSpell spell, AttackContext context)
     {
-        if (vfxPrefab == null) return null;
-        return Instantiate(vfxPrefab, context.caster.position, Quaternion.identity, context.caster);
+        if (spell.spellPrefab == null) return null;
+        return Instantiate(spell.spellPrefab, context.caster.position, Quaternion.identity, context.caster);
     }
 }

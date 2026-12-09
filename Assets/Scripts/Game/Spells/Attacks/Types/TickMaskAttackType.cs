@@ -11,9 +11,6 @@ public abstract class TickMaskAttackType : AttackType
     [Header("Layers")]
     [SerializeField] protected LayerMask targetLayerMask = ~0;
 
-    [Header("VFX")]
-    [SerializeField] protected GameObject vfxPrefab;
-
     public override void Execute(AttackSpell spell, AttackContext context)
     {
         if (context.coroutineRunner != null)
@@ -26,13 +23,12 @@ public abstract class TickMaskAttackType : AttackType
     {
         int totalTicks = Mathf.Max(1, Mathf.RoundToInt(duration / tickRate));
         int damagePerTick = Mathf.Max(1, Mathf.RoundToInt((float)spell.baseDamage / totalTicks));
-        GameObject vfxInstance = SpawnVfx(context);
+        GameObject vfxInstance = SpawnVfx(spell, context);
 
         float elapsed = 0f;
         WaitForSeconds wait = new WaitForSeconds(tickRate);
         HashSet<Entity> cacheHits = new HashSet<Entity>();
 
-        // idk what gemini did here but it apparently fixes a critical bug 
         try
         {
             while (elapsed < duration)
@@ -46,7 +42,6 @@ public abstract class TickMaskAttackType : AttackType
         }
         finally
         {
-            // Guaranteed cleanup even if coroutine is stopped early
             if (vfxInstance != null)
             {
                 Destroy(vfxInstance);
@@ -56,13 +51,13 @@ public abstract class TickMaskAttackType : AttackType
 
     protected abstract void PerformTick(AttackSpell spell, AttackContext context, int damagePerTick, HashSet<Entity> cacheHits);
 
-    protected virtual GameObject SpawnVfx(AttackContext context)
+    protected virtual GameObject SpawnVfx(AttackSpell spell, AttackContext context)
     {
-        if (vfxPrefab == null) return null;
+        if (spell.spellPrefab == null) return null;
         Transform parent = context.muzzle != null ? context.muzzle : context.caster;
-        return Instantiate(vfxPrefab, parent.position, parent.rotation, parent);
+        return Instantiate(spell.spellPrefab, parent.position, parent.rotation, parent);
     }
-    
+
     protected virtual Entity ResolveEntity(Collider col)
     {
         return col != null ? col.GetComponentInParent<Entity>() : null;

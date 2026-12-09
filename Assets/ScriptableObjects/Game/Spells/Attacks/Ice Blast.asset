@@ -10,14 +10,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 32953eacb418a6445bc37ca7a096f385, type: 3}
-  m_Name: WaterCast
+  m_Name: Ice Blast
   m_EditorClassIdentifier: Assembly-CSharp::AttackSpell
-  itemName: Water Cast
-  description: 
+  itemName: Ice Blast
+  description: Summon small ice blasts that pack a punch
   itemType: 3
   itemIcon: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
+  craftingPreviewSprite: {fileID: 0}
   element: 2
+  spellType: 0
   baseDamage: 20
   cooldown: 0.5
   manaCost: 10
   attackType: {fileID: 11400000, guid: b7802277fcb1a844ea80051df62c9e75, type: 2}
+  spellPrefab: {fileID: 810875154112416182, guid: 9e52bd12312f16f42b456c930448f0d8, type: 3}

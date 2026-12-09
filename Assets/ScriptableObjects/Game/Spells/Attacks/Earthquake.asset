@@ -13,11 +13,14 @@ MonoBehaviour:
   m_Name: Earthquake
   m_EditorClassIdentifier: Assembly-CSharp::AttackSpell
   itemName: Earthquake
-  description: 
+  description: This spell reaches into the core of the earth and shatters it
   itemType: 3
   itemIcon: {fileID: 10911, guid: 0000000000000000f000000000000000, type: 0}
+  craftingPreviewSprite: {fileID: 0}
   element: 0
+  spellType: 0
   baseDamage: 5
   cooldown: 0.5
   manaCost: 10
-  attackType: {fileID: 11400000, guid: 809d567be8cb0f34ca3eb7579695ff19, type: 2}
+  attackType: {fileID: 11400000, guid: 06602390cfa5e2f47bbec6a2784085fb, type: 2}
+  spellPrefab: {fileID: 0}

@@ -10,9 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 77f31c70502b4984826a2269fad55726, type: 3}
-  m_Name: Raw Gold
+  m_Name: Essence of Moist
   m_EditorClassIdentifier: Assembly-CSharp::InventoryItemSO
-  itemName: Raw Gold
-  description: 
-  itemType: 0
-  itemIcon: {fileID: 10911, guid: 0000000000000000f000000000000000, type: 0}
+  itemName: Essence of Moist
+  description: This valuable gem contains the essence of moist
+  itemType: 2
+  itemIcon: {fileID: 10901, guid: 0000000000000000f000000000000000, type: 0}
+  craftingPreviewSprite: {fileID: 0}

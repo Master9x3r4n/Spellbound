@@ -11,6 +11,7 @@ public class AttackSpell : SpellItemSO
 
     [Header("Spell Type")] 
     [SerializeField] private AttackType attackType;
+    [SerializeField] public GameObject spellPrefab;
     
     public void Cast(AttackContext context)
     {
