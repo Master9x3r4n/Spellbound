@@ -154,6 +154,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4513188160241628415}
   - component: {fileID: 7402464850638929109}
+  - component: {fileID: 8288011508820491223}
   m_Layer: 7
   m_Name: Basic Enemy
   m_TagString: Entity
@@ -197,6 +198,18 @@ MonoBehaviour:
   healthSlider: {fileID: 60201307940045267}
   toughnessSlider: {fileID: 3508152223884357188}
   isImmortal: 1
+--- !u!114 &8288011508820491223
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7221700143801525022}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3d2eb87a6cd9fd4a823dc8ecc60cd56, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyAI
 --- !u!1001 &3908471340992697395
 PrefabInstance:
   m_ObjectHideFlags: 0

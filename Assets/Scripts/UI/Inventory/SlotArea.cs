@@ -60,7 +60,7 @@ public class SlotArea : MonoBehaviour, IPointerClickHandler, IBeginDragHandler, 
 
         _interactionManager = GetComponentInParent<InventoryInteractionManager>(true);
         if (_interactionManager == null)
-            _interactionManager = FindFirstObjectByType<InventoryInteractionManager>(FindObjectsInactive.Include);
+            _interactionManager = FindAnyObjectByType<InventoryInteractionManager>(FindObjectsInactive.Include);
     }
 
     public void Configure(SlotFilterMode mode)

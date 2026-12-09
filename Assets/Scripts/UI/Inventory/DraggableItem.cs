@@ -34,7 +34,7 @@ public class DraggableItem : MonoBehaviour, IPointerClickHandler, IBeginDragHand
 
         _interactionManager = GetComponentInParent<InventoryInteractionManager>(true);
         if (_interactionManager == null)
-            _interactionManager = FindFirstObjectByType<InventoryInteractionManager>(FindObjectsInactive.Include);
+            _interactionManager = FindAnyObjectByType<InventoryInteractionManager>(FindObjectsInactive.Include);
     }
 
     public void Initialize(InventoryItemSO item)
