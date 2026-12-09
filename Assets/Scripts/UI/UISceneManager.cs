@@ -1,5 +1,4 @@
 using System;
-using Unity.VectorGraphics;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -7,9 +6,14 @@ public class UISceneManager : BaseSceneManager
 {
     public static event Action<bool> OnMenuStateChanged; // true = UI has control, false = gameplay has control
 
+    [Header("Panel IDs")]
     [SerializeField] private int playerMenuId;
     [SerializeField] private int pauseMenuId;
+    [SerializeField] private int playerHUDId;
+
+    [Header("Debug")]
     [SerializeField] private bool displayPlayerMenu = false;
+
     private bool _playerMenuOn = false;
     private bool _pauseMenuOn = false;
 
@@ -20,13 +24,17 @@ public class UISceneManager : BaseSceneManager
         ResetPanels();
         UpdateControlState();
         
-        if (displayPlayerMenu && SceneManager.sceneCount <= 2) TogglePlayerMenu();
+        if (displayPlayerMenu && SceneManager.sceneCount <= 2) 
+            TogglePlayerMenu();
     }
 
     private void ResetPanels()
     {
         foreach (GameObject panel in panels)
-            panel.SetActive(false);
+        {
+            if (panel != null)
+                panel.SetActive(false);
+        }
 
         _playerMenuOn = false;
         _pauseMenuOn = false;
@@ -47,13 +55,16 @@ public class UISceneManager : BaseSceneManager
         OnMenuStateChanged?.Invoke(false);
     }
 
-    // toggle callbacks
     private void TogglePlayerMenu()
     {
         if (_pauseMenuOn) return;
 
         _playerMenuOn = !_playerMenuOn;
-        panels[playerMenuId].SetActive(_playerMenuOn);
+        if (playerMenuId >= 0 && playerMenuId < panels.Length && panels[playerMenuId] != null)
+        {
+            panels[playerMenuId].SetActive(_playerMenuOn);
+        }
+
         UpdateControlState();
     }
 
@@ -62,13 +73,21 @@ public class UISceneManager : BaseSceneManager
         if (_playerMenuOn)
         {
             _playerMenuOn = false;
-            panels[playerMenuId].SetActive(false);
+            if (playerMenuId >= 0 && playerMenuId < panels.Length && panels[playerMenuId] != null)
+            {
+                panels[playerMenuId].SetActive(false);
+            }
+
             UpdateControlState();
             return;
         }
 
         _pauseMenuOn = !_pauseMenuOn;
-        panels[pauseMenuId].SetActive(_pauseMenuOn);
+        if (pauseMenuId >= 0 && pauseMenuId < panels.Length && panels[pauseMenuId] != null)
+        {
+            panels[pauseMenuId].SetActive(_pauseMenuOn);
+        }
+
         UpdateControlState();
     }
 
@@ -77,14 +96,24 @@ public class UISceneManager : BaseSceneManager
         if (!_pauseMenuOn) return;
 
         _pauseMenuOn = false;
-        panels[pauseMenuId].SetActive(false);
+        if (pauseMenuId >= 0 && pauseMenuId < panels.Length && panels[pauseMenuId] != null)
+        {
+            panels[pauseMenuId].SetActive(false);
+        }
+
         UpdateControlState();
     }
 
     private void UpdateControlState()
     {
-        // Pause on pause menu
+        // Pause game time on pause menu
         Time.timeScale = _pauseMenuOn ? 0f : 1f; 
+        
+        if (panels[playerHUDId] != null)
+        {
+            panels[playerHUDId].SetActive(!IsAnyMenuOpen);
+        }
+
         OnMenuStateChanged?.Invoke(IsAnyMenuOpen);
     }
 }

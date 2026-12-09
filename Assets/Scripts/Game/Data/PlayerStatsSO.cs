@@ -1,36 +1,98 @@
-﻿using UnityEngine;
+﻿using System;
+using UnityEngine;
 
 [CreateAssetMenu(fileName = "PlayerStatsSO", menuName = "Player Data/Stats")]
-public class PlayerStatsSO: ScriptableObject
+public class PlayerStatsSO : ScriptableObject
 {
     [Header("Base Stats")]
-    [SerializeField] public int baseHealth;
-    [SerializeField] public int baseDefense;
-    [SerializeField] public int baseMana;
+    [SerializeField] public int baseHealth = 100;
+    [SerializeField] public int baseDefense = 50;
+    [SerializeField] public int baseMana = 100;
     
-    public int maxHealth { private set; get; }
-    public int maxDefense { private set; get; }
-    public int maxMana { private set; get; }
+    public int maxHealth { get; private set; }
+    public int maxDefense { get; private set; }
+    public int maxMana { get; private set; }
 
-    public int health { private set; get; }
-    public int defense { private set; get; }
-    public int mana { private set; get; }
-    
-    public void ResetHealth()
+    public int health { get; private set; }
+    public int defense { get; private set; }
+    public int mana { get; private set; }
+
+    public event Action OnStatsChanged;
+
+    public void ResetAll()
     {
         maxHealth = baseHealth;
         health = maxHealth;
-    }
 
-    public void ResetDefense()
-    {
         maxDefense = baseDefense;
         defense = maxDefense;
-    }
 
-    public void ResetMana()
-    {
         maxMana = baseMana;
         mana = maxMana;
+
+        OnStatsChanged?.Invoke();
+    }
+    
+    public void TakeDamage(int damage)
+    {
+        if (damage <= 0) return;
+
+        int remainingDamage = damage;
+
+        if (defense > 0)
+        {
+            if (defense >= remainingDamage)
+            {
+                defense -= remainingDamage;
+                remainingDamage = 0;
+            }
+            else
+            {
+                remainingDamage -= defense;
+                defense = 0;
+            }
+        }
+
+        if (remainingDamage > 0)
+        {
+            health = Mathf.Max(0, health - remainingDamage);
+        }
+
+        OnStatsChanged?.Invoke();
+
+        if (health <= 0)
+        {
+            Debug.Log("[PlayerStats] Player has died!");
+        }
+    }
+
+    public bool HasEnoughMana(int amount)
+    {
+        return mana >= amount;
+    }
+
+    public bool ConsumeMana(int amount)
+    {
+        if (!HasEnoughMana(amount)) return false;
+
+        mana = Mathf.Max(0, mana - amount);
+        OnStatsChanged?.Invoke();
+        return true;
+    }
+
+    public void AddMana(int amount)
+    {
+        if (amount <= 0) return;
+
+        mana = Mathf.Min(maxMana, mana + amount);
+        OnStatsChanged?.Invoke();
+    }
+
+    public void RegenDefense(int amount)
+    {
+        if (defense >= maxDefense) return;
+
+        defense = Mathf.Min(maxDefense, defense + amount);
+        OnStatsChanged?.Invoke();
     }
 }

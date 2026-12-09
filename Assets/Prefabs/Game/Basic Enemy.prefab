@@ -351,7 +351,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 73760654ee354de69d2adb670346e886, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyCombat
-  playerDamagedEvent: {fileID: 0}
+  playerDamagedEvent: {fileID: 11400000, guid: ced5eed76181e8b4392fd045ac5bc376, type: 2}
 --- !u!195 &3011028412239747673
 NavMeshAgent:
   m_ObjectHideFlags: 0

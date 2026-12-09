@@ -2,8 +2,12 @@ using UnityEngine;
 
 public class AttackManager : MonoBehaviour
 {
+    public static event System.Action<bool> OnAttackSlotChanged;
+    public static bool IsPrimarySelected { get; private set; } = true;
+    
     [Header("Spells Equipped")]
     [SerializeField] private SpellsDataSO equippedSpells;
+    [SerializeField] private PlayerStatsSO playerStats;
 
     [Header("Scene References")]
     [SerializeField] private Transform muzzlePoint;
@@ -60,7 +64,18 @@ public class AttackManager : MonoBehaviour
     {
         AttackSpell spell = CurrentSpell;
         if (spell == null || Time.time < _nextAttackTime) return;
-        // TODO: Check & deduct spell.manaCost from your player mana component here
+        
+        int manaCost = Mathf.RoundToInt(spell.manaCost);
+        if (playerStats != null)
+        {
+            if (!playerStats.HasEnoughMana(manaCost))
+            {
+                Debug.Log($"[AttackManager] Not enough mana to cast {spell.itemName}! Need {manaCost}, have {playerStats.mana}.");
+                return;
+            }
+
+            playerStats.ConsumeMana(manaCost);
+        }
 
         _nextAttackTime = Time.time + spell.cooldown;
 
@@ -78,6 +93,9 @@ public class AttackManager : MonoBehaviour
     private void SwapAttack()
     {
         _isPrimarySelected = !_isPrimarySelected;
+        IsPrimarySelected = _isPrimarySelected;
+        
+        OnAttackSlotChanged?.Invoke(_isPrimarySelected); 
         LogCurrentSpell();
     }
     
