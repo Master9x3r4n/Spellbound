@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using UnityEngine.UI;
 
 public class CollectibleItem : Collectible
 {
@@ -7,7 +8,8 @@ public class CollectibleItem : Collectible
     [SerializeField] private ItemGameEvent itemCollectedEvent;
 
     [Header("Visuals")]
-    [SerializeField] private SpriteRenderer iconRenderer;
+    [SerializeField] private Image iconRenderer1;
+    [SerializeField] private Image iconRenderer2;
 
     private void Awake()
     {
@@ -22,7 +24,8 @@ public class CollectibleItem : Collectible
 
     private void UpdateVisual()
     {
-        iconRenderer.sprite = item.itemIcon;
+        iconRenderer1.sprite = item.itemIcon;
+        iconRenderer2.sprite = item.itemIcon;
     }
 
     protected override void RaiseCollectEvent()

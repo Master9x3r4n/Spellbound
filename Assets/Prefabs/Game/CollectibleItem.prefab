@@ -271,6 +271,8 @@ MonoBehaviour:
   magnetSpeed: 4
   item: {fileID: 11400000, guid: 3dae0ee0d8ddfe048bbdee6771caa2c0, type: 2}
   itemCollectedEvent: {fileID: 11400000, guid: 6eacdd0e6cad7aa47a4ff3a62ac322aa, type: 2}
+  iconRenderer1: {fileID: 1132992319581552482}
+  iconRenderer2: {fileID: 5778728276187307325}
 --- !u!1 &8693782473160204194
 GameObject:
   m_ObjectHideFlags: 0
