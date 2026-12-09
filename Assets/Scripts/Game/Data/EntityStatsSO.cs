@@ -6,10 +6,15 @@ using Random = UnityEngine.Random;
 [CreateAssetMenu(fileName = "EntityStats", menuName = "Entity/EntityStats")]
 public class EntityStatsSO : ScriptableObject
 {
+    [Header("Stats")]
     [SerializeField] private int maxHealth = 10;
     [SerializeField] private int maxToughness = 10;
     [SerializeField] private List<WeaknessType> weaknesses = new List<WeaknessType>();
     [SerializeField] public bool randomizeWeakness = false;
+    
+    [Header("Loot")]
+    [SerializeField] private DropPoolSO dropPool;
+    public DropPoolSO DropPool => dropPool;
     
     public int MaxHealth { get => maxHealth; private set => maxHealth = value; }
     public int MaxToughness { get => maxToughness; private set => maxToughness = value; }

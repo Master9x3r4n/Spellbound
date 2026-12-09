@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef3fe1b2f2c44e4084f2dfbef24409cd, type: 3}
+  m_Name: DropPool_TestEnemy
+  m_EditorClassIdentifier: Assembly-CSharp::DropPoolSO
+  guaranteedDrops: []
+  commonDrops: []
+  uncommonDrops: []
+  rareDrops: []
+  commonChance: 50
+  uncommonChance: 25
+  rareChance: 12.5
+  itemPickupPrefab: {fileID: 0}
+  manaPickupPrefab: {fileID: 0}
+  spreadRadius: 1.2

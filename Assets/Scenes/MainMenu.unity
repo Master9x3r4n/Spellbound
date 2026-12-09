@@ -740,6 +740,14 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6307552646160877639, guid: 88c73d213e66a014eaf5ab28d7b5c506, type: 3}
+      propertyPath: m_text
+      value: SpellBound
+      objectReference: {fileID: 0}
+    - target: {fileID: 6307552646160877639, guid: 88c73d213e66a014eaf5ab28d7b5c506, type: 3}
+      propertyPath: m_HorizontalAlignment
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7263490270358141345, guid: 88c73d213e66a014eaf5ab28d7b5c506, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
       value: 1

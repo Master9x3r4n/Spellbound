@@ -84,6 +84,14 @@ public abstract class Entity : MonoBehaviour
         healthSlider.value = health;
         toughnessSlider.value = toughness;
     }
+    
+    protected void SpawnDrops()
+    {
+        if (stats.DropPool != null)
+        {
+            stats.DropPool.SpawnDrops(transform.position);
+        }
+    }
 
     private void InitializeWeakness()
     {

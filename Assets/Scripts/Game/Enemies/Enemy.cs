@@ -24,6 +24,7 @@ public class Enemy : Entity
         }
         else
         {
+            SpawnDrops(); 
             OnEnemyDeath?.Invoke();
             Destroy(gameObject);
         }
