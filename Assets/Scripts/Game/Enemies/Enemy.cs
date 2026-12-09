@@ -1,9 +1,12 @@
-﻿using System.Collections.Generic;
+﻿using System;
 using UnityEngine;
 
-public class Enemy: Entity
+public class Enemy : Entity
 {
     [SerializeField] private bool isImmortal = false;
+
+    public event Action OnEnemyDeath;
+    public event Action OnEnemyReset;
 
     protected override bool ReduceToughness(Damage damage)
     {
@@ -16,10 +19,12 @@ public class Enemy: Entity
         if (isImmortal)
         {
             ResetStats();
+            OnEnemyReset?.Invoke();
             Debug.Log($"Reset stats; hp: {health}, toughness: {toughness}");
         }
         else
         {
+            OnEnemyDeath?.Invoke();
             Destroy(gameObject);
         }
     }

@@ -1,12 +1,17 @@
-﻿using System.Collections.Generic;
-using UnityEngine.UI;
+﻿using System;
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
-public abstract class Entity: MonoBehaviour
+public abstract class Entity : MonoBehaviour
 {
+    public event Action OnDamaged;
+
     [SerializeField] protected EntityStatsSO stats;
     [Tooltip("0 means no reduction, 1 means complete reduction")]
     [Range(0, 1)] [SerializeField] protected float reductionMultiplier;
+
+    public EntityStatsSO Stats => stats;
 
     [Header("UI References")] 
     public GameObject weaknessRow;
@@ -37,8 +42,15 @@ public abstract class Entity: MonoBehaviour
         Debug.Log($"Health: {health}; Damage Taken: {damageTaken}; Base DMG: {damage.ComputedTotal}; Weaknesses: {stats.ListWeaknesses()}");
         
         UpdateSlider();
+
         if (health <= 0)
+        {
             OnDeath();
+        }
+        else
+        {
+            OnDamaged?.Invoke();
+        }
         
         return damageTaken;
     }

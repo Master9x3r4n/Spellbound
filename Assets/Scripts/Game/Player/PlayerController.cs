@@ -31,12 +31,27 @@ public class PlayerController : MonoBehaviour
     private float _verticalVelocity;
     private float _pitch;
 
+    public static PlayerController Instance { get; private set; }
+
     private void Awake()
     {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        Instance = this;
+
         _characterController = GetComponent<CharacterController>();
 
         if (cameraTransform == null && Camera.main != null)
             cameraTransform = Camera.main.transform;
+    }
+
+    private void OnDestroy()
+    {
+        if (Instance == this)
+            Instance = null;
     }
 
     private void OnEnable()
