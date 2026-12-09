@@ -2,7 +2,7 @@ using System.Collections;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody))]
-public class TempBullet : MonoBehaviour
+public class Projectile : MonoBehaviour
 {
     [SerializeField] private float speed = 20f;
     private Damage _damage;
