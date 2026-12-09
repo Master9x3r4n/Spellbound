@@ -97,4 +97,17 @@ public class PlayerStatsSO : ScriptableObject
         defense = Mathf.Min(maxDefense, defense + amount);
         OnStatsChanged?.Invoke();
     }
+    
+    public void ApplyPassiveBonuses(int bonusHealth, int bonusDefense, int bonusMana)
+    {
+        maxHealth = baseHealth + bonusHealth;
+        maxDefense = baseDefense + bonusDefense;
+        maxMana = baseMana + bonusMana;
+        
+        health = Mathf.Min(health, maxHealth);
+        defense = Mathf.Min(defense, maxDefense);
+        mana = Mathf.Min(mana, maxMana);
+
+        OnStatsChanged?.Invoke();
+    }
 }

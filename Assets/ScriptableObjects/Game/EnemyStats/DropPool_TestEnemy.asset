@@ -12,13 +12,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ef3fe1b2f2c44e4084f2dfbef24409cd, type: 3}
   m_Name: DropPool_TestEnemy
   m_EditorClassIdentifier: Assembly-CSharp::DropPoolSO
-  guaranteedDrops: []
+  genericItemPickupPrefab: {fileID: 8690208583710508026, guid: e62f85588851d4c4190bd12267e1cd94, type: 3}
+  genericManaPickupPrefab: {fileID: 8250063444574766742, guid: d011430e8058c574e91f3349ecb63033, type: 3}
+  guaranteedDrops:
+  - type: 0
+    item: {fileID: 11400000, guid: 69ac0da3b73d10d4289de5d6315620ae, type: 2}
+    manaAmount: 0
+  - type: 1
+    item: {fileID: 0}
+    manaAmount: 5
   commonDrops: []
   uncommonDrops: []
   rareDrops: []
-  commonChance: 50
-  uncommonChance: 25
-  rareChance: 12.5
-  itemPickupPrefab: {fileID: 0}
-  manaPickupPrefab: {fileID: 0}
   spreadRadius: 1.2

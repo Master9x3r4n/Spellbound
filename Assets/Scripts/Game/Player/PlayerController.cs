@@ -30,6 +30,9 @@ public class PlayerController : MonoBehaviour
     private Vector3 _horizontalSmoothVelocity;
     private float _verticalVelocity;
     private float _pitch;
+    
+    private int _maxAirJumps = 0;
+    private int _airJumpsRemaining = 0;
 
     public static PlayerController Instance { get; private set; }
 
@@ -83,6 +86,12 @@ public class PlayerController : MonoBehaviour
         ApplyGravity();
         ApplyMovement();
     }
+    
+    public void SetMaxAirJumps(int extraJumps)
+    {
+        _maxAirJumps = Mathf.Max(0, extraJumps);
+        _airJumpsRemaining = _maxAirJumps;
+    }
 
     private void ApplyLook()
     {
@@ -100,6 +109,7 @@ public class PlayerController : MonoBehaviour
         if (_characterController.isGrounded && _verticalVelocity < 0f)
         {
             _verticalVelocity = groundStickForce;
+            _airJumpsRemaining = _maxAirJumps; 
         }
         else
         {
@@ -139,6 +149,16 @@ public class PlayerController : MonoBehaviour
     private void Jump()
     {
         if (_characterController.isGrounded)
+        {
             _verticalVelocity = jumpPower;
+        }
+        else if (_airJumpsRemaining > 0)
+        {
+            _airJumpsRemaining--;
+            _verticalVelocity = jumpPower; // Resets vertical speed upward for air jump
+            Debug.Log($"[Jump] Mid-air jump used! Remaining: {_airJumpsRemaining}");
+        }
     }
+    
+    
 }

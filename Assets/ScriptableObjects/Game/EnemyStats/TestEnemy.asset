@@ -12,10 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2c23870c718c4a15a66fa6b739f9b49c, type: 3}
   m_Name: TestEnemy
   m_EditorClassIdentifier: Assembly-CSharp::EnemyStatsSO
-  maxHealth: 200
+  maxHealth: 50
   maxToughness: 10
   weaknesses: 01000000i
   randomizeWeakness: 0
+  dropPool: {fileID: 11400000, guid: 38e85e2fe4f14ec44a3a9bb1c551916e, type: 2}
   moveSpeed: 3.5
   turnSpeed: 10
   aggroRange: 8

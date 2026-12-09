@@ -4566,6 +4566,8 @@ MonoBehaviour:
   magnetSpeed: 4
   item: {fileID: 11400000, guid: a1b3d6e2d71dd1643ba64bfcff99f6d9, type: 2}
   itemCollectedEvent: {fileID: 11400000, guid: 6eacdd0e6cad7aa47a4ff3a62ac322aa, type: 2}
+  iconRenderer1: {fileID: 0}
+  iconRenderer2: {fileID: 0}
 --- !u!54 &163111766
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -10072,6 +10074,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStatsManager
   playerStats: {fileID: 11400000, guid: cc7a9343f851e274ea53e95f0c735418, type: 2}
+  equippedSpells: {fileID: 11400000, guid: f84249f598acf5b40b4d84b12deffe95, type: 2}
+  playerController: {fileID: 1192730039}
   defenseRegenInterval: 5
   defenseRegenAmount: 1
 --- !u!43 &273477085
