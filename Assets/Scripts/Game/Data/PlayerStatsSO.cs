@@ -34,6 +34,13 @@ public class PlayerStatsSO : ScriptableObject
         OnStatsChanged?.Invoke();
     }
     
+    public void FullHealAndRestoreDefense()
+    {
+        health = maxHealth;
+        defense = maxDefense;
+        OnStatsChanged?.Invoke();
+    }
+    
     public void TakeDamage(int damage)
     {
         if (damage <= 0) return;
@@ -63,7 +70,6 @@ public class PlayerStatsSO : ScriptableObject
 
         if (health <= 0)
         {
-            Debug.Log("[PlayerStats] Player has died!");
             PlayerHasDied.Raise();
         }
     }

@@ -15,11 +15,6 @@ public class PlayerStatsManager : MonoBehaviour
 
     private float _defenseRegenTimer;
 
-    private void Awake()
-    {
-        // playerController = GetComponent<PlayerController>();
-    }
-
     private void OnEnable()
     {
         equippedSpells.OnSpellsChanged += RecalculatePassives;

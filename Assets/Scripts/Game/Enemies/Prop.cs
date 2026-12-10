@@ -1,13 +1,18 @@
-﻿
-public class Prop: Entity
+﻿using UnityEngine;
+
+public class Prop : Entity
 {
     protected override bool ReduceToughness(Damage damage)
     {
-        return false;
+        if (IsWeakToDamage(damage)) 
+            toughness -= 1;
+        
+        return toughness <= 0;
     }
 
     protected override void OnDeath()
     {
-        throw new System.NotImplementedException();
+        SpawnDrops();
+        Destroy(gameObject);
     }
 }

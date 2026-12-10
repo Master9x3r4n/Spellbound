@@ -18,4 +18,13 @@ public class SpellsDataSO : ScriptableObject
     {
         OnSpellsChanged?.Invoke();
     }
+
+    public void ResetLoadout(AttackSpell defaultPrimary = null, AttackSpell defaultSecondary = null, PassiveSpell defaultPassive1 = null, PassiveSpell defaultPassive2 = null)
+    {
+        primarySpell = defaultPrimary;
+        secondarySpell = defaultSecondary;
+        passiveSpell1 = defaultPassive1;
+        passiveSpell2 = defaultPassive2;
+        OnSpellsChanged?.Invoke();
+    }
 }

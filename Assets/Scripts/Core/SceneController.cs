@@ -55,14 +55,14 @@ public class SceneController : MonoBehaviour
 
     private IEnumerator SwitchToMainMenuRoutine()
     {
-        // Unload gameplay and UI scenes if they are currently loaded
+        // unload gameplay and UI scenes if they are currently loaded
         if (SceneManager.GetSceneByName(mainGameScene.SceneName).isLoaded)
             yield return SceneManager.UnloadSceneAsync(mainGameScene.SceneName);
 
         if (SceneManager.GetSceneByName(uiScene.SceneName).isLoaded)
             yield return SceneManager.UnloadSceneAsync(uiScene.SceneName);
 
-        // Load Main Menu additively
+        // load Main Menu additively
         if (!SceneManager.GetSceneByName(mainMenuScene.SceneName).isLoaded)
         {
             yield return SceneManager.LoadSceneAsync(mainMenuScene.SceneName, LoadSceneMode.Additive);
@@ -85,5 +85,30 @@ public class SceneController : MonoBehaviour
 
         // Set MainGameScene as Active so lighting, skybox, and spawns belong to it - John Gemini
         SceneManager.SetActiveScene(SceneManager.GetSceneByName(mainGameScene.SceneName));
+    }
+    
+    public void LoadCustomScene(SceneReference targetScene)
+    {
+        if (targetScene == null) return;
+        StartCoroutine(SwitchToCustomSceneRoutine(targetScene.SceneName));
+    }
+
+    private IEnumerator SwitchToCustomSceneRoutine(string sceneName)
+    {
+        if (SceneManager.GetSceneByName(mainGameScene.SceneName).isLoaded)
+            yield return SceneManager.UnloadSceneAsync(mainGameScene.SceneName);
+
+        if (SceneManager.GetSceneByName(uiScene.SceneName).isLoaded)
+            yield return SceneManager.UnloadSceneAsync(uiScene.SceneName);
+
+        if (!SceneManager.GetSceneByName(sceneName).isLoaded)
+        {
+            yield return SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Additive);
+            SceneManager.SetActiveScene(SceneManager.GetSceneByName(sceneName));
+        }
+
+        Time.timeScale = 1f;
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
     }
 }

@@ -19,6 +19,8 @@ public class Projectile : MonoBehaviour
 
     private void OnCollisionEnter(Collision collision)
     {
+        Debug.Log($"[Bullet Hit] Hit: {collision.gameObject.name} | Tag: '{collision.gameObject.tag}' | Layer: {LayerMask.LayerToName(collision.gameObject.layer)}");
+
         if (collision.gameObject.CompareTag("Entity"))
         {
             Entity e = collision.gameObject.GetComponentInParent<Entity>();
