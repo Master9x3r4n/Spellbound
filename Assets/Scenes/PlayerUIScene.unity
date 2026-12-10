@@ -3215,7 +3215,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9e34e839f9fcdc14ebfdba5c91c18fee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  mainGameScene: {fileID: 11400000, guid: 1ff61875de3ceaa45a34604f6010f7d6, type: 2}
+  mainGameScene: {fileID: 11400000, guid: 5f9e40638a0bad740aa249b4c5c206b5, type: 2}
 --- !u!1 &739583258
 GameObject:
   m_ObjectHideFlags: 0

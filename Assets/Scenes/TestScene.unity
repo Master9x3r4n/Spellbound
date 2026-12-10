@@ -37299,7 +37299,7 @@ GameObject:
   - component: {fileID: 1192730039}
   - component: {fileID: 1192730040}
   m_Layer: 3
-  m_Name: Character
+  m_Name: Player
   m_TagString: Player
   m_Icon: {fileID: 419385456094870383, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
@@ -64862,11 +64862,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4513188160241628415, guid: d93f305723134eb4dbb596366be9ac99, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -9.08
+      value: -3.21
       objectReference: {fileID: 0}
     - target: {fileID: 4513188160241628415, guid: d93f305723134eb4dbb596366be9ac99, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.61
+      value: 7.51
       objectReference: {fileID: 0}
     - target: {fileID: 4513188160241628415, guid: d93f305723134eb4dbb596366be9ac99, type: 3}
       propertyPath: m_LocalPosition.z

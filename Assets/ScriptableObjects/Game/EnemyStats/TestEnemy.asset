@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2c23870c718c4a15a66fa6b739f9b49c, type: 3}
   m_Name: TestEnemy
   m_EditorClassIdentifier: Assembly-CSharp::EnemyStatsSO
-  maxHealth: 50
+  maxHealth: 1
   maxToughness: 10
   weaknesses: 01000000i
   randomizeWeakness: 0
