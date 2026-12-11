@@ -15,5 +15,5 @@ MonoBehaviour:
   itemName: Scroll of Circes
   description: This ancient scroll contains the old teachings of Circes
   itemType: 0
-  itemIcon: {fileID: 10911, guid: 0000000000000000f000000000000000, type: 0}
-  craftingPreviewSprite: {fileID: 0}
+  itemIcon: {fileID: 4713277516118663879, guid: 1132624a12c4b4e499872990b36e4120, type: 3}
+  craftingPreviewSprite: {fileID: 4713277516118663879, guid: 1132624a12c4b4e499872990b36e4120, type: 3}

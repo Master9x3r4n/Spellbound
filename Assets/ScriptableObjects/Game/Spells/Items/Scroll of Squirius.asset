@@ -15,5 +15,5 @@ MonoBehaviour:
   itemName: Scroll of Squirius
   description: Squirius the Knight Mage wrote his magic incantations in the form of poems. They were said to be powerful
   itemType: 0
-  itemIcon: {fileID: 10911, guid: 0000000000000000f000000000000000, type: 0}
-  craftingPreviewSprite: {fileID: 0}
+  itemIcon: {fileID: -8384075993119940348, guid: 7169e0051dca8e249b56df48ef1e8738, type: 3}
+  craftingPreviewSprite: {fileID: -8384075993119940348, guid: 7169e0051dca8e249b56df48ef1e8738, type: 3}

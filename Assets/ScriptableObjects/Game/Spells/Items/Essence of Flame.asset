@@ -15,5 +15,5 @@ MonoBehaviour:
   itemName: Essence of Flame
   description: This valuable gem contains the essence of flame
   itemType: 2
-  itemIcon: {fileID: 10901, guid: 0000000000000000f000000000000000, type: 0}
-  craftingPreviewSprite: {fileID: 0}
+  itemIcon: {fileID: -7933684908365705954, guid: da9c1b1a136d38c42aa9eaf4cf9916f4, type: 3}
+  craftingPreviewSprite: {fileID: -7933684908365705954, guid: da9c1b1a136d38c42aa9eaf4cf9916f4, type: 3}

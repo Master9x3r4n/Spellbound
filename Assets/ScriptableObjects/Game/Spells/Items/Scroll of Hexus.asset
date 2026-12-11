@@ -15,5 +15,5 @@ MonoBehaviour:
   itemName: Scroll of Hexus
   description: The ancient witch Hexus developed some of the strongest spells that helped advance civilizations back then
   itemType: 0
-  itemIcon: {fileID: 10911, guid: 0000000000000000f000000000000000, type: 0}
-  craftingPreviewSprite: {fileID: 0}
+  itemIcon: {fileID: 347708360357501263, guid: 19789991fe317e44ba8905d186539d64, type: 3}
+  craftingPreviewSprite: {fileID: 347708360357501263, guid: 19789991fe317e44ba8905d186539d64, type: 3}

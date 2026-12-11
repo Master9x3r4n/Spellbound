@@ -15,5 +15,5 @@ MonoBehaviour:
   itemName: Essence of Ground
   description: This valuable gem contains the essence of ground
   itemType: 2
-  itemIcon: {fileID: 10901, guid: 0000000000000000f000000000000000, type: 0}
-  craftingPreviewSprite: {fileID: 0}
+  itemIcon: {fileID: -8674146233321178474, guid: e47fd055d034f9741bcef0905788b009, type: 3}
+  craftingPreviewSprite: {fileID: -8674146233321178474, guid: e47fd055d034f9741bcef0905788b009, type: 3}

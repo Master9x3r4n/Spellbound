@@ -15,5 +15,5 @@ MonoBehaviour:
   itemName: Essence of Air
   description: This valuable gem contains the essence of air
   itemType: 2
-  itemIcon: {fileID: 10901, guid: 0000000000000000f000000000000000, type: 0}
-  craftingPreviewSprite: {fileID: 0}
+  itemIcon: {fileID: 7803205293886956972, guid: de6311abf3c26084c88fd243a8c0ce5f, type: 3}
+  craftingPreviewSprite: {fileID: 7803205293886956972, guid: de6311abf3c26084c88fd243a8c0ce5f, type: 3}

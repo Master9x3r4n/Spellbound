@@ -15,5 +15,5 @@ MonoBehaviour:
   itemName: Basic Sigils
   description: Taught in MAGIC101. Every magic user must know these
   itemType: 1
-  itemIcon: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
+  itemIcon: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
   craftingPreviewSprite: {fileID: 0}

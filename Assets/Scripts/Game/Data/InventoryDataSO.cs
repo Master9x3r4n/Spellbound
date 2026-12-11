@@ -12,7 +12,7 @@ public class InventoryDataSO : ScriptableObject
 
     public void ClearInventory()
     {
-        items.Clear();
+        //items.Clear();
         OnInventoryChanged?.Invoke();
     }
 
