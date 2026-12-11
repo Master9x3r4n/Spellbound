@@ -35,6 +35,7 @@ public class PlayerController : MonoBehaviour
     private int _airJumpsRemaining = 0;
 
     public static PlayerController Instance { get; private set; }
+    private Camera _playerCamera;
 
     private void Awake()
     {
@@ -49,6 +50,9 @@ public class PlayerController : MonoBehaviour
 
         if (cameraTransform == null && Camera.main != null)
             cameraTransform = Camera.main.transform;
+
+        if (cameraTransform != null)
+            _playerCamera = cameraTransform.GetComponent<Camera>();
     }
 
     private void OnDestroy()
@@ -62,6 +66,14 @@ public class PlayerController : MonoBehaviour
         PlayerInputHandler.OnMoveInput += Move;
         PlayerInputHandler.OnLookInput += Look;
         PlayerInputHandler.OnJumpInput += Jump;
+        SettingsManager.OnSensitivityChanged += SetMouseSensitivity;
+        SettingsManager.OnFovChanged += SetCameraFov;
+        
+        if (SettingsManager.Instance != null)
+        {
+            SetMouseSensitivity(SettingsManager.Instance.Sensitivity);
+            SetCameraFov(SettingsManager.Instance.FOV);
+        }
 
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
@@ -72,6 +84,8 @@ public class PlayerController : MonoBehaviour
         PlayerInputHandler.OnMoveInput -= Move;
         PlayerInputHandler.OnLookInput -= Look;
         PlayerInputHandler.OnJumpInput -= Jump;
+        SettingsManager.OnSensitivityChanged -= SetMouseSensitivity;
+        SettingsManager.OnFovChanged -= SetCameraFov;
 
         _moveInput = Vector2.zero;
         _lookInput = Vector2.zero;
@@ -133,6 +147,19 @@ public class PlayerController : MonoBehaviour
         var velocity = _horizontalVelocity + Vector3.up * _verticalVelocity;
         _characterController.Move(velocity * Time.deltaTime);
         // Debug.Log($"Wish: {wishDir} | Vel: {velocity} | Pos: {transform.position}");
+    }
+    
+    private void SetMouseSensitivity(float newSensitivity)
+    {
+        lookSensitivity = newSensitivity;
+    }
+
+    private void SetCameraFov(float newFov)
+    {
+        if (_playerCamera != null)
+        {
+            _playerCamera.fieldOfView = newFov;
+        }
     }
 
     // Input listeners
