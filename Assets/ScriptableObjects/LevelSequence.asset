@@ -15,6 +15,7 @@ MonoBehaviour:
   levelPrefabs:
   - {fileID: 1107799165842015644, guid: af2f2f828544f754b87be3c9ed1b4175, type: 3}
   - {fileID: 1107799165842015644, guid: ac726698ac6ed044581623d31d614018, type: 3}
+  - {fileID: 1107799165842015644, guid: dc62866126c966240a01e0ae061685ac, type: 3}
   intermissionDuration: 3
   victoryScene: {fileID: 11400000, guid: f6a644868ec85ed48b854e70fce7eaa8, type: 2}
   defaultPrimarySpell: {fileID: 11400000, guid: 3dae0ee0d8ddfe048bbdee6771caa2c0, type: 2}

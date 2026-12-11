@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Inventory
   m_EditorClassIdentifier: Assembly-CSharp::InventoryDataSO
   items:
-  - {fileID: 11400000, guid: 393c8b32db6621e41b58330158a1d4b4, type: 2}
-  - {fileID: 11400000, guid: 9aad883578be97243b5c3633f6116bf1, type: 2}
+  - {fileID: 11400000, guid: a1b3d6e2d71dd1643ba64bfcff99f6d9, type: 2}
+  - {fileID: 11400000, guid: 54ac8a4188f05e54894ed9e4d886b9f4, type: 2}
   - {fileID: 11400000, guid: ba41300ec1d2ea14cace471184a0ee4b, type: 2}
