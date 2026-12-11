@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8337e5681f8347bf948faf58b359916c, type: 3}
-  m_Name: NormalDummy
+  m_Name: Test_NormalDummy
   m_EditorClassIdentifier: Assembly-CSharp::EntityStatsSO
   maxHealth: 100
   maxToughness: 10

@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ef3fe1b2f2c44e4084f2dfbef24409cd, type: 3}
-  m_Name: DropPool_TestEnemy
+  m_Name: Test_DropPool
   m_EditorClassIdentifier: Assembly-CSharp::DropPoolSO
   genericItemPickupPrefab: {fileID: 8690208583710508026, guid: e62f85588851d4c4190bd12267e1cd94, type: 3}
   genericManaPickupPrefab: {fileID: 8250063444574766742, guid: d011430e8058c574e91f3349ecb63033, type: 3}

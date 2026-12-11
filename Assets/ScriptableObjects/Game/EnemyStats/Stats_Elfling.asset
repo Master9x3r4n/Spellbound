@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c23870c718c4a15a66fa6b739f9b49c, type: 3}
+  m_Name: Stats_Elfling
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyStatsSO
+  maxHealth: 10
+  maxToughness: 5
+  weaknesses: 0100000003000000i
+  randomizeWeakness: 0
+  dropPool: {fileID: 11400000, guid: c08b2ef5742fabf458ebea975e78560e, type: 2}
+  moveSpeed: 4.5
+  turnSpeed: 10
+  aggroRange: 8
+  leashRange: 20
+  attackRange: 2
+  elevationReach: 1.5
+  aggroHeight: 3
+  attackDamage: 1
+  attackCooldown: 1
+  repathRate: 0.25
